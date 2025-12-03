@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи | Центр поддержки</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-headset"></i> Центр поддержки клиентов</h1>
+            <p class="subtitle">Мы всегда готовы помочь вам решить любой вопрос</p>
+        </header>
+
+        <main>
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Как мы можем вам помочь?</h2>
+                    <p>Опишите вашу проблему или вопрос, и наша команда свяжется с вами в ближайшее время. Обычно мы отвечаем в течение 24 часов.</p>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-comments"></i>
+                </div>
+            </div>
+
+            <form id="feedbackForm" class="feedback-form">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Ваше имя *</label>
+                    <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Телефон (необязательно)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-folder"></i> Категория вопроса *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Выберите категорию</option>
+                        <option value="Техническая проблема">Техническая проблема</option>
+                        <option value="Вопрос по оплате">Вопрос по оплате</option>
+                        <option value="Предложение сотрудничества">Предложение сотрудничества</option>
+                        <option value="Жалоба">Жалоба</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="priority"><i class="fas fa-exclamation-circle"></i> Срочность *</label>
+                    <div class="priority-options">
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="Низкая" required>
+                            <span class="priority-label low">Низкая</span>
+                        </label>
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="Средняя">
+                            <span class="priority-label medium">Средняя</span>
+                        </label>
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="Высокая">
+                            <span class="priority-label high">Высокая</span>
+                        </label>
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="Критическая">
+                            <span class="priority-label critical">Критическая</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message"><i class="fas fa-comment-dots"></i> Описание проблемы или вопроса *</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Подробно опишите вашу проблему или вопрос..." required></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span>/1000 символов
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agree" name="agree" required>
+                        <span>Я согласен на обработку персональных данных и подтверждаю, что ознакомлен с <a href="#" class="policy-link">политикой конфиденциальности</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Отправить обращение
+                </button>
+            </form>
+
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Спасибо за ваше обращение!</h3>
+                <p>Мы получили ваше сообщение под номером <span id="ticketNumber">#0000</span> и свяжемся с вами в ближайшее время.</p>
+                <p class="success-note"><i class="fas fa-clock"></i> Среднее время ответа: 2-24 часа</p>
+                <button id="newFeedback" class="new-feedback-btn">
+                    <i class="fas fa-plus"></i> Создать новое обращение
+                </button>
+            </div>
+
+            <div class="info-section">
+                <h3><i class="fas fa-info-circle"></i> Что происходит после отправки?</h3>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h4>Мгновенное уведомление</h4>
+                        <p>Ваше обращение сразу попадает в нашу систему через Telegram-бота</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+                        <h4>Назначение специалиста</h4>
+                        <p>Менеджер изучает ваш запрос и назначает ответственного специалиста</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-reply"></i></div>
+                        <h4>Быстрый ответ</h4>
+                        <p>Мы свяжемся с вами по указанным контактам для решения вопроса</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-clock"></i> Часы работы</h4>
+                    <p>Пн-Пт: 9:00-20:00</p>
+                    <p>Сб-Вс: 10:00-18:00</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-phone-alt"></i> Контакты</h4>
+                    <p>Телефон: +7 (800) 123-45-67</p>
+                    <p>Email: support@example.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-shield-alt"></i> Гарантии</h4>
+                    <p>Конфиденциальность данных</p>
+                    <p>Быстрое решение вопросов</p>
+                </div>
+            </div>
+            <p class="copyright">© 2023 Центр поддержки клиентов. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
